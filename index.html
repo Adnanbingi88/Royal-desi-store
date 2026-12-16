@@ -1,0 +1,511 @@
+index.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal &amp; Desi Store</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f6f2;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #2b192e;
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 22px;
+    }
+
+    nav a {
+      color: #f3e8ff;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2b192e 0%, #46234b 100%);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 20px;
+      font-size: 16px;
+      color: #f5eff8;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #c88a2b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: #a9711e;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 18px;
+      border-left: 5px solid #c88a2b;
+      padding-left: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid #2b192e;
+      background: #fff;
+      color: #2b192e;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: #2b192e;
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 240px;
+      background: #fff;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #c88a2b;
+      border-color: #c88a2b;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 230px;
+      background-color: #efe9f2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background: #3a1d3f;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .img-fallback span {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #f3d299;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .category-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      background-color: #f3e8ff;
+      color: #2b192e;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .card-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #2b192e;
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+
+    .order-btn {
+      display: block;
+      text-align: center;
+      background-color: #15803d;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .order-btn:hover {
+      background-color: #166534;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      background: #fff;
+      border-radius: 10px;
+      color: #555;
+      margin-top: 16px;
+      display: none;
+    }
+
+    footer {
+      background-color: #2b192e;
+      color: #fff;
+      text-align: center;
+      padding: 24px 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    footer p + p {
+      margin-top: 6px;
+      color: #e9d8fd;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Royal &amp; Desi Store</h1>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#contact">Order / Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Velvet Suits, Pure Desi Ghee &amp; Natural Honey</h2>
+    <p>Apni pasandida cheez chunen aur direct WhatsApp par order confirm karen.</p>
+    <a href="#products" class="btn">View Products</a>
+  </section>
+
+  <main class="container" id="products">
+    <h2 class="section-title">Featured Items</h2>
+
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filter products by category">
+        <button type="button" class="filter-btn active" data-category="all">All</button>
+        <button type="button" class="filter-btn" data-category="Velvet Kapray">Velvet Kapray</button>
+        <button type="button" class="filter-btn" data-category="Desi Ghee">Desi Ghee</button>
+        <button type="button" class="filter-btn" data-category="Desi Shehad">Desi Shehad</button>
+      </div>
+
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search jamun, teal, velvet, ghee, honey..."
+        aria-label="Search products"
+      />
+    </div>
+
+    <div class="grid" id="productGrid">
+      <!-- Item 1: Jamun Velvet Fabric -->
+      <article
+        class="card"
+        data-category="Velvet Kapray"
+        data-name="High Quality Velvet — Jamun Shade"
+        data-price="4500"
+      >
+        <div class="card-media">
+          <img src="images/IMG_20261216_105201_574.jpg" alt="Jamun Shade Velvet Fabric" />
+          <div class="img-fallback">
+            <strong>Jamun Velvet Photo</strong>
+            <span>images/IMG_20261216_105201_574.jpg folder mein rakhen</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">Velvet Kapray</span>
+          <h3 class="card-title">High Quality Velvet — Jamun Shade</h3>
+          <p class="card-desc">Soft winter velvet fabric in rich jamun plum tone with smooth finish.</p>
+          <div class="price">PKR 4,500</div>
+          <a class="order-btn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Item 2: Teal / Ferozi Velvet Fabric -->
+      <article
+        class="card"
+        data-category="Velvet Kapray"
+        data-name="High Quality Velvet — Teal Shade"
+        data-price="4500"
+      >
+        <div class="card-media">
+          <img src="images/IMG_20261216_105239_237.jpg" alt="Teal Shade Velvet Fabric" />
+          <div class="img-fallback">
+            <strong>Teal Velvet Photo</strong>
+            <span>images/IMG_20261216_105239_237.jpg folder mein rakhen</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">Velvet Kapray</span>
+          <h3 class="card-title">High Quality Velvet — Teal Shade</h3>
+          <p class="card-desc">Glossy teal velvet fabric suitable for winter festive and casual wear.</p>
+          <div class="price">PKR 4,500</div>
+          <a class="order-btn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Item 3: Jamun Velvet Edge / Selvedge View -->
+      <article
+        class="card"
+        data-category="Velvet Kapray"
+        data-name="Jamun Velvet Fabric (Edge &amp; Quality View)"
+        data-price="4500"
+      >
+        <div class="card-media">
+          <img src="images/IMG_20261216_105216_576.jpg" alt="Jamun Velvet Fabric Edge View" />
+          <div class="img-fallback">
+            <strong>Jamun Velvet Edge Photo</strong>
+            <span>images/IMG_20261216_105216_576.jpg folder mein rakhen</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">Velvet Kapray</span>
+          <h3 class="card-title">Jamun Velvet Fabric (Edge &amp; Quality View)</h3>
+          <p class="card-desc">Rich jamun velvet fabric showing border finish and soft winter weave.</p>
+          <div class="price">PKR 4,500</div>
+          <a class="order-btn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Item 4: Pure Desi Ghee -->
+      <article
+        class="card"
+        data-category="Desi Ghee"
+        data-name="Pure Desi Ghee (1 kg)"
+        data-price="4000"
+      >
+        <div class="card-media">
+          <img src="images/ghee1.jpg" alt="Pure Desi Ghee in Glass Jar" />
+          <div class="img-fallback">
+            <strong>Desi Ghee Photo</strong>
+            <span>images/ghee1.jpg folder mein rakhen</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">Desi Ghee</span>
+          <h3 class="card-title">Pure Desi Ghee (1 kg)</h3>
+          <p class="card-desc">Freshly prepared traditional desi ghee in glass jar with natural aroma.</p>
+          <div class="price">PKR 4,000</div>
+          <a class="order-btn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Item 5: Raw Desi Honey / Shehad -->
+      <article
+        class="card"
+        data-category="Desi Shehad"
+        data-name="Raw Desi Honey / Shehad (500g)"
+        data-price="2000"
+      >
+        <div class="card-media">
+          <img src="images/honey1.jpg" alt="Raw Desi Honey Shehad in Glass Jar" />
+          <div class="img-fallback">
+            <strong>Desi Shehad Photo</strong>
+            <span>images/honey1.jpg folder mein rakhen</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">Desi Shehad</span>
+          <h3 class="card-title">Raw Desi Honey / Shehad (500g)</h3>
+          <p class="card-desc">Pure natural honey in glass jar suitable for daily health and winter use.</p>
+          <div class="price">PKR 2,000</div>
+          <a class="order-btn" href="#" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      Koi item is search ya category se match nahi hua. "All" par click karke dobara dekhen.
+    </div>
+  </main>
+
+  <footer id="contact">
+    <p>Store Name: Royal &amp; Desi Store | WhatsApp: +92 300 9716828</p>
+    <p>Delivery &amp; COD details are shared directly on WhatsApp when you place your order.</p>
+  </footer>
+
+  <script>
+    const whatsappNumber = '923009716828';
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('#productGrid .card');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCategory = 'all';
+
+    cards.forEach((card) => {
+      const name = card.dataset.name || card.querySelector('.card-title').textContent.trim();
+      const rawPrice = Number(card.dataset.price || 0);
+      const formattedPrice = rawPrice.toLocaleString('en-US');
+
+      const priceEl = card.querySelector('.price');
+      if (priceEl && rawPrice > 0) {
+        priceEl.textContent = `PKR ${formattedPrice}`;
+      }
+
+      const orderBtn = card.querySelector('.order-btn');
+      if (orderBtn) {
+        const msg = `Assalam-o-Alaikum, I want to order ${name} (PKR ${formattedPrice})`;
+        orderBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      }
+
+      const img = card.querySelector('.card-media img');
+      const fallback = card.querySelector('.card-media .img-fallback');
+      if (img && fallback) {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+        });
+      }
+    });
+
+    function filterProducts() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cardCategory = card.dataset.category;
+        const cardText = card.textContent.toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
+        const matchesSearch = !searchTerm || cardText.includes(searchTerm);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        filterProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterProducts);
+  </script>
+
+</body>
+</html>
